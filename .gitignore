@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated outputs and local scratch
+outputs/
+*.xlsx
+*.xls
+*.joblib
+*.pkl
+*.log
+~$*
+.DS_Store
+.ipynb_checkpoints/
+catboost_info/
+
+# Excluded source folders from original workspace
+MIMIC-IV/
+DoNotUse/

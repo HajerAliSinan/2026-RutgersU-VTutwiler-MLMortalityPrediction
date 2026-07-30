@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trauma Mortality Risk Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-input: #0d1424;
+            --border-color: #2d3a4f;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --accent-purple: #a855f7;
+            --risk-low: #10b981;
+            --risk-moderate: #f59e0b;
+            --risk-high: #ef4444;
+            --contrib-positive: #ef4444;
+            --contrib-negative: #10b981;
+            --gradient-1: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #a855f7 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1000px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .logo-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 3px;
+            height: 1rem;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group label .unit {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .input-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* Slider for what-if */
+        .slider-container {
+            margin-top: 0.5rem;
+        }
+
+        .slider-container input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Calculate Button */
+        .btn-calculate {
+            width: 100%;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.875rem 2rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--bg-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.25rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
+        }
+
+        /* Results Section */
+        .results-card {
+            display: none;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            position: sticky;
+            top: 1rem;
+        }
+
+        .results-card.visible {
+            display: block;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .results-card.always-visible {
+            display: block;
+        }
+
+        .results-card.always-visible:not(.visible) .result-value,
+        .results-card.always-visible:not(.visible) .model-value,
+        .results-card.always-visible:not(.visible) .contrib-value,
+        .results-card.always-visible:not(.visible) .logodds-item .value,
+        .results-card.always-visible:not(.visible) .intercept-value {
+            color: var(--text-muted);
+        }
+
+        .results-card.always-visible:not(.visible) .progress-bar {
+            width: 0% !important;
+        }
+
+        .results-card.always-visible:not(.visible) .contributions-section {
+            opacity: 0.4;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-main {
+            text-align: center;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .result-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value.risk-low { color: var(--risk-low); }
+        .result-value.risk-moderate { color: var(--risk-moderate); }
+        .result-value.risk-high { color: var(--risk-high); }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-input);
+            border-radius: 1rem;
+            height: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 1rem;
+            transition: width 0.6s ease-out;
+        }
+
+        .progress-bar.risk-low { background: var(--risk-low); }
+        .progress-bar.risk-moderate { background: linear-gradient(90deg, var(--risk-low), var(--risk-moderate)); }
+        .progress-bar.risk-high { background: linear-gradient(90deg, var(--risk-moderate), var(--risk-high)); }
+
+        /* Feature Contributions Section */
+        .contributions-section {
+            margin-top: 1.5rem;
+        }
+
+        .section-header {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contribution-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 70px;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contribution-row:last-child {
+            border-bottom: none;
+        }
+
+        .contrib-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .contrib-bar-container {
+            display: flex;
+            align-items: center;
+            height: 20px;
+            position: relative;
+        }
+
+        .contrib-bar-bg {
+            position: absolute;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: var(--border-color);
+        }
+
+        .contrib-bar {
+            position: absolute;
+            height: 12px;
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .contrib-bar.positive {
+            left: 50%;
+            background: linear-gradient(90deg, var(--contrib-positive), #f87171);
+        }
+
+        .contrib-bar.negative {
+            right: 50%;
+            background: linear-gradient(270deg, var(--contrib-negative), #34d399);
+        }
+
+        .contrib-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .contrib-value.positive { color: var(--contrib-positive); }
+        .contrib-value.negative { color: var(--contrib-negative); }
+
+        /* Intercept row */
+        .intercept-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-input);
+            border-radius: 0.5rem;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .intercept-label {
+            color: var(--text-muted);
+        }
+
+        .intercept-value {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--text-secondary);
+        }
+
+        /* Log-odds breakdown */
+        .logodds-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .logodds-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--bg-input);
+            border-radius: 0.5rem;
+        }
+
+        .logodds-item .label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .logodds-item .value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Model info */
+        .model-info {
+            text-align: center;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .model-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* What-if toggle */
+        .whatif-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: var(--bg-input);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .whatif-toggle:hover {
+            background: var(--bg-card);
+        }
+
+        .whatif-toggle input {
+            display: none;
+        }
+
+        .whatif-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .whatif-toggle input:checked + .whatif-checkbox {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .whatif-checkbox::after {
+            content: '✓';
+            color: var(--bg-primary);
+            font-size: 12px;
+            font-weight: bold;
+            opacity: 0;
+        }
+
+        .whatif-toggle input:checked + .whatif-checkbox::after {
+            opacity: 1;
+        }
+
+        .whatif-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Equation display */
+        .equation-card {
+            background: var(--bg-input);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            overflow-x: auto;
+        }
+
+        .equation-card .eq-label {
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .equation-card .eq-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 0.75rem;
+            padding: 0.875rem 1rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 1.25rem;
+        }
+
+        .disclaimer strong {
+            color: var(--risk-high);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .legend-dot.positive { background: var(--contrib-positive); }
+        .legend-dot.negative { background: var(--contrib-negative); }
+
+        /* Error state */
+        .input-group.error input {
+            border-color: var(--risk-high);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-badge">Transparent ML Model</div>
+            <h1>Trauma Mortality Risk Calculator</h1>
+            <p class="subtitle">Elastic Net Logistic Regression (AUC: 0.972, Well-Calibrated)</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <div class="card-title">Patient Biomarkers</div>
+                
+                <label class="whatif-toggle">
+                    <input type="checkbox" id="whatif-mode" onchange="toggleWhatIfMode()">
+                    <span class="whatif-checkbox"></span>
+                    <span class="whatif-text">Enable slider mode </span>
+                </label>
+
+                <div class="input-grid" style="margin-top: 1rem;">
+                    <div class="input-group">
+                        <label>Glasgow Coma Scale <span class="unit">(GCS)</span></label>
+                        <input type="number" id="gcs" min="3" max="15" step="1" placeholder="3-15" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="gcs-slider" min="3" max="15" step="1" value="9" oninput="syncFromSlider('gcs')">
+                        </div>
+                        <div class="input-hint">3 (worst) to 15 (normal)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>PTT <span class="unit">(seconds)</span></label>
+                        <input type="number" id="ptt" min="10" max="200" step="0.1" placeholder="e.g., 28.5" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="ptt-slider" min="15" max="120" step="1" value="32" oninput="syncFromSlider('ptt')">
+                        </div>
+                        <div class="input-hint">Partial Thromboplastin Time</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>D-dimer <span class="unit">(μg/mL)</span></label>
+                        <input type="number" id="ddimer" min="0" max="500" step="0.01" placeholder="e.g., 2.5" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="ddimer-slider" min="0" max="200" step="1" value="35" oninput="syncFromSlider('ddimer')">
+                        </div>
+                        <div class="input-hint">D-dimer concentration</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Injury Severity Score <span class="unit">(ISS)</span></label>
+                        <input type="number" id="iss" min="1" max="75" step="1" placeholder="1-75" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="iss-slider" min="1" max="75" step="1" value="23" oninput="syncFromSlider('iss')">
+                        </div>
+                        <div class="input-hint">Anatomical injury severity</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Clotting Rate <span class="unit">(Pa/s)</span></label>
+                        <input type="number" id="clotrate" min="0" max="2" step="0.001" placeholder="e.g., 0.25" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="clotrate-slider" min="0" max="0.6" step="0.01" value="0.2" oninput="syncFromSlider('clotrate')">
+                        </div>
+                        <div class="input-hint">From rheometry analysis</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Fibrinogen <span class="unit">(mg/mL)</span></label>
+                        <input type="number" id="fibrinogen" min="0" max="10" step="0.01" placeholder="e.g., 3.0" oninput="liveUpdate()">
+                        <div class="slider-container" style="display: none;">
+                            <input type="range" id="fibrinogen-slider" min="0.5" max="5" step="0.1" value="2.5" oninput="syncFromSlider('fibrinogen')">
+                        </div>
+                        <div class="input-hint">Fibrinogen concentration</div>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" onclick="calculateRisk()">
+                    Calculate Mortality Risk
+                </button>
+            </div>
+
+            <div class="card results-card always-visible" id="results">
+            <div class="card-title">Prediction Results</div>
+            
+            <div class="result-main">
+                <div class="result-label">Predicted Mortality Probability</div>
+                <div class="result-value" id="result-percentage">--</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+
+            <div class="model-info">
+                <span class="model-label">Model: Elastic Net Logistic Regression</span>
+            </div>
+
+            <!-- Feature Contributions -->
+            <div class="contributions-section">
+                <div class="section-header">
+                    <span>Feature Contributions to Risk</span>
+                    <div class="legend">
+                        <div class="legend-item"><div class="legend-dot positive"></div> Increases Risk</div>
+                        <div class="legend-item"><div class="legend-dot negative"></div> Decreases Risk</div>
+                    </div>
+                </div>
+
+                <div id="contributions-container">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <div class="intercept-row">
+                    <span class="intercept-label">Baseline (Intercept)</span>
+                    <span class="intercept-value" id="intercept-value">--</span>
+                </div>
+
+                <div class="logodds-summary">
+                    <div class="logodds-item">
+                        <div class="label">Sum of Contributions</div>
+                        <div class="value" id="sum-contrib">--</div>
+                    </div>
+                    <div class="logodds-item">
+                        <div class="label">Log-Odds (z)</div>
+                        <div class="value" id="log-odds">--</div>
+                    </div>
+                    <div class="logodds-item">
+                        <div class="label">σ(z) → Probability</div>
+                        <div class="value" id="sigmoid-result">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Equation -->
+            <div class="equation-card">
+                <div class="eq-label">Model Equation (Transparent Mapping)</div>
+                <div class="eq-content">
+                    P(mortality) = σ(z) = 1 / (1 + e<sup>-z</sup>)<br>
+                    where z = intercept + Σ(coefficient<sub>i</sub> × standardized_value<sub>i</sub>)
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Research Tool Only:</strong> This calculator shows the underlying model structure rather than functioning as a black box. It produces an immediate risk estimate from routinely obtainable clinical and coagulation measurements and provides a clear, auditable mapping from each biomarker to its contribution to risk. External validation in larger cohorts is required before clinical deployment.
+            </div>
+        </div>
+        </div> <!-- end main-content -->
+
+        <footer>
+            <p>Elastic Net Logistic Regression | 6-Feature Biomarker Panel</p>
+            <p>Cross-validated AUC: 0.972 | Well-Calibrated, Interpretable, Deployable</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // MODEL COEFFICIENTS (Elastic Net Logistic Regression)
+        // ============================================================
+        
+        const featureConfig = [
+            { id: 'gcs', name: 'GCS', fullName: 'Glasgow Coma Scale' },
+            { id: 'ptt', name: 'PTT', fullName: 'Partial Thromboplastin Time' },
+            { id: 'ddimer', name: 'D-dimer', fullName: 'D-dimer Concentration' },
+            { id: 'iss', name: 'ISS', fullName: 'Injury Severity Score' },
+            { id: 'clotrate', name: 'Clot Rate', fullName: 'Clotting Rate' },
+            { id: 'fibrinogen', name: 'Fibrinogen', fullName: 'Fibrinogen Concentration' }
+        ];
+        
+        // Elastic Net Logistic Regression parameters (well-calibrated, AUC: 0.972)
+        const model_coef = [-1.7646030706316287, 1.086526414076531, 0.5192090674791295, 0.46618157048400194, -0.6325608584422701, -0.15891258936862956];
+        const model_intercept = -1.7441577180071572;
+        const model_mean = [9.26984126984127, 31.993650793650794, 35.5277772111111, 22.92063492063492, 0.19639682539682538, 2.543968253968253];
+        const model_std = [5.535473909556088, 15.255754813370393, 45.03745769842648, 17.42585343249633, 0.15443276028822173, 0.9257455848563785];
+
+        let whatIfMode = false;
+
+        // ============================================================
+        // PREDICTION FUNCTIONS
+        // ============================================================
+        
+        function sigmoid(z) {
+            return 1 / (1 + Math.exp(-z));
+        }
+
+        function standardize(value, mean, std) {
+            return (value - mean) / std;
+        }
+
+        function predictWithContributions(features) {
+            const contributions = features.map((val, i) => {
+                const scaled = standardize(val, model_mean[i], model_std[i]);
+                return model_coef[i] * scaled;
+            });
+            const sumContrib = contributions.reduce((a, b) => a + b, 0);
+            const z = sumContrib + model_intercept;
+            const prob = sigmoid(z);
+            return { contributions, sumContrib, z, prob };
+        }
+
+        function getFeatureValues() {
+            return [
+                parseFloat(document.getElementById('gcs').value),
+                parseFloat(document.getElementById('ptt').value),
+                parseFloat(document.getElementById('ddimer').value),
+                parseFloat(document.getElementById('iss').value),
+                parseFloat(document.getElementById('clotrate').value),
+                parseFloat(document.getElementById('fibrinogen').value)
+            ];
+        }
+
+        function validateInputs(features) {
+            return features.every(v => !isNaN(v) && v !== null && v !== '');
+        }
+
+        // ============================================================
+        // UI FUNCTIONS
+        // ============================================================
+
+        function toggleWhatIfMode() {
+            whatIfMode = document.getElementById('whatif-mode').checked;
+            const sliders = document.querySelectorAll('.slider-container');
+            sliders.forEach(s => s.style.display = whatIfMode ? 'block' : 'none');
+            
+            if (whatIfMode) {
+                // Sync sliders with current input values or set defaults
+                featureConfig.forEach(f => {
+                    const input = document.getElementById(f.id);
+                    const slider = document.getElementById(f.id + '-slider');
+                    if (input.value) {
+                        slider.value = input.value;
+                    } else {
+                        input.value = slider.value;
+                    }
+                });
+                liveUpdate();
+            }
+        }
+
+        function syncFromSlider(fieldId) {
+            const slider = document.getElementById(fieldId + '-slider');
+            const input = document.getElementById(fieldId);
+            input.value = slider.value;
+            if (whatIfMode) liveUpdate();
+        }
+
+        function liveUpdate() {
+            if (!whatIfMode) return;
+            const features = getFeatureValues();
+            if (validateInputs(features)) {
+                calculateRisk();
+            }
+        }
+
+        function getRiskClass(probability) {
+            if (probability < 0.3) return 'risk-low';
+            if (probability < 0.6) return 'risk-moderate';
+            return 'risk-high';
+        }
+
+        function renderContributions(contributions) {
+            const container = document.getElementById('contributions-container');
+            container.innerHTML = '';
+
+            const maxAbsContrib = Math.max(...contributions.map(c => Math.abs(c.value)), 0.5);
+
+            contributions.forEach(c => {
+                const isPositive = c.value > 0;
+                const barWidth = Math.min((Math.abs(c.value) / maxAbsContrib) * 50, 50);
+                
+                const row = document.createElement('div');
+                row.className = 'contribution-row';
+                row.innerHTML = `
+                    <div class="contrib-label">${c.name}</div>
+                    <div class="contrib-bar-container">
+                        <div class="contrib-bar-bg"></div>
+                        <div class="contrib-bar ${isPositive ? 'positive' : 'negative'}" 
+                             style="width: ${barWidth}%"></div>
+                    </div>
+                    <div class="contrib-value ${isPositive ? 'positive' : 'negative'}">
+                        ${isPositive ? '+' : ''}${c.value.toFixed(3)}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function calculateRisk() {
+            // Clear previous errors
+            document.querySelectorAll('.input-group').forEach(g => g.classList.remove('error'));
+            
+            const features = getFeatureValues();
+            
+            if (!validateInputs(features)) {
+                // Mark empty fields
+                featureConfig.forEach((f, i) => {
+                    if (isNaN(features[i])) {
+                        document.getElementById(f.id).closest('.input-group').classList.add('error');
+                    }
+                });
+                return;
+            }
+            
+            // Get prediction with contributions (Elastic Net only)
+            const result = predictWithContributions(features);
+            
+            // Feature contributions for display
+            const contributions = featureConfig.map((f, i) => ({
+                name: f.name,
+                value: result.contributions[i]
+            }));
+            
+            // Update UI
+            const resultsCard = document.getElementById('results');
+            const resultValue = document.getElementById('result-percentage');
+            const progressBar = document.getElementById('progress-bar');
+            
+            const percentage = (result.prob * 100).toFixed(1);
+            const riskClass = getRiskClass(result.prob);
+            
+            // Clear old classes
+            resultValue.classList.remove('risk-low', 'risk-moderate', 'risk-high');
+            progressBar.classList.remove('risk-low', 'risk-moderate', 'risk-high');
+            
+            // Update values
+            resultValue.textContent = percentage + '%';
+            resultValue.classList.add(riskClass);
+            
+            progressBar.style.width = percentage + '%';
+            progressBar.classList.add(riskClass);
+            
+            // Render contributions
+            renderContributions(contributions);
+            
+            // Update summary
+            document.getElementById('intercept-value').textContent = model_intercept.toFixed(3);
+            document.getElementById('sum-contrib').textContent = result.sumContrib.toFixed(3);
+            document.getElementById('log-odds').textContent = result.z.toFixed(3);
+            document.getElementById('sigmoid-result').textContent = result.prob.toFixed(3);
+            
+            // Show results
+            resultsCard.classList.add('visible');
+        }
+
+        // Allow Enter key to trigger calculation
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') calculateRisk();
+            });
+        });
+
+        // Initialize with placeholder contributions
+        function initializePlaceholder() {
+            const placeholderContribs = featureConfig.map(f => ({
+                name: f.name,
+                value: 0
+            }));
+            renderContributions(placeholderContribs);
+        }
+        
+        // Run on load
+        initializePlaceholder();
+    </script>
+</body>
+</html>

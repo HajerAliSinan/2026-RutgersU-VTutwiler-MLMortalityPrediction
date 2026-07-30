@@ -1,0 +1,53 @@
+column_name,description
+Patient Identifier,Generic patient identifier
+Age,Study variable used in trauma mortality prediction analyses
+sex,Study variable used in trauma mortality prediction analyses
+race,Study variable used in trauma mortality prediction analyses
+ethnicity,Study variable used in trauma mortality prediction analyses
+Injury Mechanism,Study variable used in trauma mortality prediction analyses
+Injury Pattern,Study variable used in trauma mortality prediction analyses
+Injury Severity Score (ISS),Study variable used in trauma mortality prediction analyses
+Maximum Stiffness (Pa),Study variable used in trauma mortality prediction analyses
+Time to Half Maximum Stiffness (s),Study variable used in trauma mortality prediction analyses
+Clotting Rate (Pa/s),Study variable used in trauma mortality prediction analyses
+tPA Conc (ng/mL),Study variable used in trauma mortality prediction analyses
+Ddimer Conc (ug/mL),Study variable used in trauma mortality prediction analyses
+Maximum Optical Density (OD),Study variable used in trauma mortality prediction analyses
+Time to Half Maximum OD (s),Study variable used in trauma mortality prediction analyses
+Clotting Rate (OD/s),Study variable used in trauma mortality prediction analyses
+Lysis at One Hour (%),Study variable used in trauma mortality prediction analyses
+Fibring Density (%),Study variable used in trauma mortality prediction analyses
+Fiber Length (um),Study variable used in trauma mortality prediction analyses
+Pore Diameter (um),Study variable used in trauma mortality prediction analyses
+Fibrinogen (mg/mL),Study variable used in trauma mortality prediction analyses
+Lag Time (min),Study variable used in trauma mortality prediction analyses
+Peak Thrombin (nM),Study variable used in trauma mortality prediction analyses
+Time to peak (min),Study variable used in trauma mortality prediction analyses
+Velocity Index (RU),Study variable used in trauma mortality prediction analyses
+ETP (nM),Study variable used in trauma mortality prediction analyses
+etoh,Study variable used in trauma mortality prediction analyses
+hgb,Study variable used in trauma mortality prediction analyses
+ptt,Study variable used in trauma mortality prediction analyses
+pt,Study variable used in trauma mortality prediction analyses
+inr,Study variable used in trauma mortality prediction analyses
+bicarb,Study variable used in trauma mortality prediction analyses
+sbp,Study variable used in trauma mortality prediction analyses
+dbp,Study variable used in trauma mortality prediction analyses
+hr,Study variable used in trauma mortality prediction analyses
+sat,Study variable used in trauma mortality prediction analyses
+rr,Study variable used in trauma mortality prediction analyses
+gcs,Study variable used in trauma mortality prediction analyses
+rts,Study variable used in trauma mortality prediction analyses
+thora,Study variable used in trauma mortality prediction analyses
+arrest,Study variable used in trauma mortality prediction analyses
+blood24,Study variable used in trauma mortality prediction analyses
+airway,Study variable used in trauma mortality prediction analyses
+hemorrhage,Study variable used in trauma mortality prediction analyses
+tbi_sci___1,Study variable used in trauma mortality prediction analyses
+tbi_sci___2,Study variable used in trauma mortality prediction analyses
+dvt,Study variable used in trauma mortality prediction analyses
+pe,Study variable used in trauma mortality prediction analyses
+stroke,Study variable used in trauma mortality prediction analyses
+mi_new,Study variable used in trauma mortality prediction analyses
+Mortality,"Binary mortality outcome; 0=survived, 1=deceased"
+Fibrin Density (%),Study variable used in trauma mortality prediction analyses
