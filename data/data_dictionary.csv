@@ -1,0 +1,52 @@
+column_name,description
+Patient Identifier,Generic patient identifier assigned for repository sharing (Patient01-Patient63)
+Age,Age of patient in years
+sex,"Sex of patient; 1=male, 2=female"
+race,"Race of patient; 1=white, 2=black, 3=Asian"
+ethnicity,"Ethnicity of patient; 1=Hispanic or Latino, 2=not Hispanic or Latino"
+Injury Mechanism,Coded injury mechanism category from the trauma registry/source dataset
+Injury Pattern,"Injury pattern category; 1=TBI only, 2=blunt only, 3=penetrating only, 4=orthopedic only, 5=hemorrhagic shock, 6=multi-trauma"
+Injury Severity Score (ISS),Total Injury Severity Score
+Maximum Stiffness (Pa),Maximum clot stiffness measured by rheometry in pascals
+Time to Half Maximum Stiffness (s),Time to reach half of maximum clot stiffness in seconds
+Clotting Rate (Pa/s),Rate of clot stiffening measured by rheometry in pascals per second
+tPA Conc (ng/mL),Tissue plasminogen activator concentration in ng/mL
+Ddimer Conc (ug/mL),Plasma D-dimer concentration in ug/mL
+Maximum Optical Density (OD),Maximum optical density from turbidity assay
+Time to Half Maximum OD (s),Time to reach half of maximum optical density in seconds
+Clotting Rate (OD/s),Rate of optical density increase during fibrin polymerization in OD per second
+Lysis at One Hour (%),Percent clot lysis at one hour
+Fibrin Density (%),Fibrin density percentage from confocal microscopy
+Fiber Length (um),Mean fibrin fiber length in micrometers
+Pore Diameter (um),Mean fibrin network pore diameter in micrometers
+Fibrinogen (mg/mL),Functional fibrinogen concentration in mg/mL
+Lag Time (min),Thrombin generation assay lag time in minutes
+Peak Thrombin (nM),Peak thrombin generation in nM
+Time to peak (min),Time to peak thrombin generation in minutes
+Velocity Index (RU),Thrombin generation velocity index in relative units
+ETP (nM),Endogenous thrombin potential in nM
+etoh,Ethanol value or alcohol exposure variable as recorded in the source dataset
+hgb,Hemoglobin concentration
+ptt,Activated partial thromboplastin time (aPTT)
+pt,Prothrombin time
+inr,International normalized ratio
+bicarb,Bicarbonate level
+sbp,Systolic blood pressure
+dbp,Diastolic blood pressure
+hr,Heart rate
+sat,Oxygen saturation
+rr,Respiratory rate
+gcs,Glasgow Coma Scale score
+rts,Revised Trauma Score
+thora,"Resuscitative thoracotomy needed; 0=no, 1=yes"
+arrest,"Cardiac arrest; 0=no, 1=yes"
+blood24,"Blood product given in first 24 hours; 0=no, 1=yes"
+airway,"Needed intubation; 0=no, 1=yes"
+hemorrhage,"Needed intervention for hemorrhage; 0=no, 1=yes"
+tbi_sci___1,"Traumatic brain injury checked; 0=no, 1=yes"
+tbi_sci___2,"Spinal cord injury checked; 0=no, 1=yes"
+dvt,"Deep vein thrombosis; 0=no, 1=yes"
+pe,"Pulmonary embolism; 0=no, 1=yes"
+stroke,"Stroke; 0=no, 1=yes"
+mi_new,"New myocardial infarction; 0=no, 1=yes"
+Mortality,"Binary mortality outcome; 0=survived, 1=deceased"
