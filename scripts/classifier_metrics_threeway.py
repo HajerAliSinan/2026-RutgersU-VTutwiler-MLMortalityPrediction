@@ -41,7 +41,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 # ============================================================================
 
 # Input data file
-FILENAME = DATA_DIR / "7.24.25 BME and Clinical - Correct_BME_Clinical.csv"
+FILENAME = DATA_DIR / "primary_cohort_full_features.csv"
 OUTPUT_PREFIX = "threeway_analysis_full_n63"
 DATASET_DESCRIPTION = "Full Dataset (n=63)"
 

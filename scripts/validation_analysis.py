@@ -31,7 +31,7 @@ print("Tests model robustness across different random holdout sets")
 print("="*80)
 
 # Load your imputed data - using 6-feature dataset from stability selection
-filename = "1.19.26 BME and Clinical - 6 Features.csv"
+filename = "primary_cohort_final_6_features.csv"
 OUTPUT_STEM = "multiple_runs_validation_6_features"
 
 

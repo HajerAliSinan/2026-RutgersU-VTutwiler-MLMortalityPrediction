@@ -58,8 +58,8 @@ TARGET_SENSITIVITY = 0.90
 BASE_SEED = 42
 AGREEMENT_LEVELS = [2, 3, 4]
 
-FULL_COHORT_FILE = "7.24.25 BME and Clinical - Correct_BME_Clinical.csv"
-GCS_COHORT_FILE = "7.24.25 BME and Clinical for ML trauma prediction study - 50_features_36ppl.csv"
+FULL_COHORT_FILE = "primary_cohort_full_features.csv"
+GCS_COHORT_FILE = "primary_cohort_gcs_lessthan15_features.csv"
 
 FULL_COHORT_SIX_FEATURES = [
     "gcs",

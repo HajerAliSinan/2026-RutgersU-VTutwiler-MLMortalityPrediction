@@ -32,7 +32,7 @@ print("="*80)
 # ========================================
 print("\n📊 Loading and preprocessing data...")
 
-filename = DATA_DIR / "7.24.25 BME and Clinical - Correct_BME_Clinical.csv"
+filename = DATA_DIR / "primary_cohort_full_features.csv"
 raw_df = pd.read_csv(filename, header=0)
 
 # Store patient IDs and remove first column

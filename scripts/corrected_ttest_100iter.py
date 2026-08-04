@@ -69,11 +69,11 @@ def run_updated_corrected_ttest():
 
     output_dir = get_output_dir(Path(__file__).resolve().parent)
     _, X_gcs15, y_gcs15, _ = load_dataset(
-        "7.24.25 BME and Clinical for ML trauma prediction study - 50_features_36ppl.csv",
+        "primary_cohort_gcs_lessthan15_features.csv",
         drop_rts=True,
     )
     _, X_full, y_full, _ = load_dataset(
-        "7.24.25 BME and Clinical - Correct_BME_Clinical.csv",
+        "primary_cohort_full_features.csv",
         drop_rts=True,
     )
 

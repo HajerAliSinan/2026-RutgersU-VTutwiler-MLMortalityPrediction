@@ -34,7 +34,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 # ===== MODIFY THIS PATH TO YOUR DATA FILE =====
 #filename = "7.24.25 BME and Clinical for ML trauma prediction study - 10_features_36ppl.csv"  # Change this to your actual file path
 
-filename = DATA_DIR / "1.19.26 BME and Clinical - 6 Features.csv"  # 6 selected features (gcs, ptt, ddimer, ISS, clotting rate, fibrinogen)
+filename = DATA_DIR / "primary_cohort_final_6_features.csv"  # 6 selected features (gcs, ptt, ddimer, ISS, clotting rate, fibrinogen)
 # ===============================================
 
 raw_df = pd.read_csv(filename, header=0)
