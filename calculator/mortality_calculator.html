@@ -605,7 +605,7 @@
         <header>
             <div class="logo-badge">Transparent ML Model</div>
             <h1>Trauma Mortality Risk Calculator</h1>
-            <p class="subtitle">Elastic Net Logistic Regression (AUC: 0.972, Well-Calibrated)</p>
+            <p class="subtitle">Elastic Net Model (AUC: 0.972, Well-Calibrated)</p>
         </header>
 
         <div class="main-content">
@@ -692,7 +692,7 @@
             </div>
 
             <div class="model-info">
-                <span class="model-label">Model: Elastic Net Logistic Regression</span>
+                <span class="model-label">Model: Elastic Net</span>
             </div>
 
             <!-- Feature Contributions -->
@@ -746,14 +746,14 @@
         </div> <!-- end main-content -->
 
         <footer>
-            <p>Elastic Net Logistic Regression | 6-Feature Biomarker Panel</p>
+            <p>Elastic Net Model | 6-Feature Biomarker Panel</p>
             <p>Cross-validated AUC: 0.972 | Well-Calibrated, Interpretable, Deployable</p>
         </footer>
     </div>
 
     <script>
         // ============================================================
-        // MODEL COEFFICIENTS (Elastic Net Logistic Regression)
+        // MODEL COEFFICIENTS (Elastic Net Model)
         // ============================================================
         
         const featureConfig = [
@@ -765,7 +765,7 @@
             { id: 'fibrinogen', name: 'Fibrinogen', fullName: 'Fibrinogen Concentration' }
         ];
         
-        // Elastic Net Logistic Regression parameters (well-calibrated, AUC: 0.972)
+        // Elastic Net model parameters (well-calibrated, AUC: 0.972)
         const model_coef = [-1.7646030706316287, 1.086526414076531, 0.5192090674791295, 0.46618157048400194, -0.6325608584422701, -0.15891258936862956];
         const model_intercept = -1.7441577180071572;
         const model_mean = [9.26984126984127, 31.993650793650794, 35.5277772111111, 22.92063492063492, 0.19639682539682538, 2.543968253968253];

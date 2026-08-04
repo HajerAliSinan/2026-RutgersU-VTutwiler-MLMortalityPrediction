@@ -20,4 +20,4 @@ Run analyses from the repository root after installing `requirements.txt`.
 
 ## Final Model and Calculator
 
-`scripts/final_ensemble_model.py` trains the final logistic regression / elastic-net ensemble. `scripts/extract_model_coefficients.py` exports model parameters for `calculator/mortality_calculator.html`.
+The final point-of-care calculator uses the Elastic Net model coefficients stored in `calculator/model_coefficients.json` and embedded in `calculator/mortality_calculator.html`. Logistic regression and other models are retained only as comparative models in the analysis scripts.

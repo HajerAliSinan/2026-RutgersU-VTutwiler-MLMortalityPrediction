@@ -1,13 +1,13 @@
 # Trauma Coagulation Mortality Prediction
 
-This repository contains the code, pseudonymized primary cohort data, model coefficients, and calculator artifacts for a severe trauma mortality prediction study evaluating whether coagulation biomarkers improve prediction beyond clinical variables.
+This repository contains the code, pseudonymized primary cohort data, Elastic Net model coefficients, and calculator artifacts for a severe trauma mortality prediction study evaluating whether coagulation biomarkers improve prediction beyond clinical variables.
 
 The analysis uses a primary cohort of 63 trauma patients and a 50-biomarker panel spanning clinical variables and coagulation phenotyping. The final reduced panel contains six predictors: GCS, aPTT, D-dimer, Injury Severity Score, rheological clotting rate, and fibrinogen.
 
 ## Repository Structure
 
 - `data/`: Pseudonymized primary cohort CSV files. Original Study IDs have been replaced with `Patient01` through `Patient63`.
-- `scripts/`: Analysis scripts for model training, stability selection, validation, corrected t-tests, final model fitting, and coefficient export.
+- `scripts/`: Analysis scripts for model training, stability selection, validation, and corrected t-tests.
 - `calculator/`: Static mortality risk calculator and exported model coefficients.
 - `docs/`: Reproducibility notes and manuscript-to-code mapping.
 - `outputs/`: Generated locally when analyses are run; ignored by git.
@@ -30,7 +30,6 @@ python scripts/feature_selection_4methods.py
 python scripts/bootstrap_within_cv_selection.py
 python scripts/validation_analysis.py
 python scripts/corrected_ttest_100iter.py
-python scripts/final_ensemble_model.py
 ```
 
 The calculator can be opened directly from `calculator/mortality_calculator.html`.
