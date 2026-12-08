@@ -5,7 +5,8 @@ No row-level data is printed or written, so the output can be shared under the
 PhysioNet credentialed data use agreement. Run it on Amarel where MIMIC lives.
 
 Usage (on Amarel, ideally inside a SLURM job; labevents/chartevents are large):
-    python mimic_feasibility_counts.py /path/to/mimic-iv/   # folder holding hosp/ and icu/
+    python mimic_feasibility_counts.py /path/to/mimic-iv/ [iss_by_admission.csv]
+    # first argument: folder holding hosp/ and icu/; optional second: derived ISS per hadm_id
 
 Cohort: adult hospital admissions with a trauma ICD diagnosis
 (ICD-10 S00-T14, ICD-9 800-959), first value of each variable within 24 h of
@@ -20,6 +21,7 @@ import pandas as pd
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
 HOSP, ICU = ROOT / "hosp", ROOT / "icu"
+ISS_FILE = sys.argv[2] if len(sys.argv) > 2 else None
 CHUNK = 5_000_000
 WINDOW_H = 24
 
@@ -84,18 +86,28 @@ for ch in pd.read_csv(f(ICU, "chartevents"), usecols=["hadm_id", "itemid", "char
         gcs_parts[part].update(ch.loc[ch.itemid == item, "hadm_id"].astype(int))
 found["gcs"] = set.intersection(*gcs_parts.values())
 
+# Optional: ISS derived from ICD codes (CSV with hadm_id, iss columns)
+if ISS_FILE:
+    iss = pd.read_csv(ISS_FILE, usecols=["hadm_id", "iss"])
+    found["iss"] = set(iss.loc[iss.iss.notna() & iss.hadm_id.isin(adm.index), "hadm_id"].astype(int))
+else:
+    found["iss"] = set(adm.index)
+
 # 4. Aggregate counts only ---------------------------------------------------
 died = set(adm.index[adm.hospital_expire_flag == 1])
 combos = {
-    "Adult trauma admissions (ISS derivable)": set(adm.index),
+    "Adult trauma admissions": set(adm.index),
+    "ISS": found["iss"],
     "GCS": found["gcs"],
     "aPTT": found["aptt"],
     "Fibrinogen": found["fibrinogen"],
     "D-dimer": found["ddimer"],
-    "GCS + aPTT": found["gcs"] & found["aptt"],
-    "GCS + aPTT + fibrinogen": found["gcs"] & found["aptt"] & found["fibrinogen"],
-    "GCS + aPTT + D-dimer": found["gcs"] & found["aptt"] & found["ddimer"],
-    "All 5 routine (GCS, ISS, aPTT, fib, D-dimer)": found["gcs"] & found["aptt"] & found["fibrinogen"] & found["ddimer"],
+    "GCS + ISS": found["gcs"] & found["iss"],
+    "GCS + ISS + aPTT": found["gcs"] & found["iss"] & found["aptt"],
+    "GCS + ISS + aPTT + fibrinogen": found["gcs"] & found["iss"] & found["aptt"] & found["fibrinogen"],
+    "GCS + ISS + aPTT + D-dimer": found["gcs"] & found["iss"] & found["aptt"] & found["ddimer"],
+    "All 5 routine (GCS, ISS, aPTT, fib, D-dimer)":
+        found["gcs"] & found["iss"] & found["aptt"] & found["fibrinogen"] & found["ddimer"],
 }
 print(f"\nFirst values within {WINDOW_H} h of hospital admission\n")
 print(f"{'Variables available':48s} {'Patients':>9s} {'Deaths':>7s} {'Mortality':>9s}")
